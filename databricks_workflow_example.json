@@ -1,0 +1,33 @@
+{
+  "name": "Example: Submission Type Job",
+  "tasks": [
+    {
+      "task_key": "process_data",
+      "description": "Process data with derived SUBMISSION_TYPE",
+      "notebook_task": {
+        "notebook_path": "/path/to/your/notebook",
+        "base_parameters": {
+          "datatype": "IP"
+        }
+      },
+      "job_cluster_key": "your_cluster"
+    }
+  ],
+  "job_clusters": [
+    {
+      "job_cluster_key": "your_cluster",
+      "new_cluster": {
+        "spark_version": "13.3.x-scala2.12",
+        "node_type_id": "i3.xlarge",
+        "num_workers": 2
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "datatype",
+      "default": "IP"
+    }
+  ],
+  "_comment": "Note: You can only pass 'datatype' as a parameter. The SUBMISSION_TYPE must be derived in the notebook code itself using conditional logic."
+}
